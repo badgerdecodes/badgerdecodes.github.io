@@ -1,0 +1,48 @@
+/* Ratel's guides: dark ground, lime accent, Poppins */
+:root{--bg:#0c0d0f;--panel:#15171a;--line:#24272b;--ink:#f0f0eb;--muted:#9aa09a;--lime:#c6ff3d;--orange:#ff7a28}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lime)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top a.brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
+header.top a.brand span{color:var(--lime)}
+.hero{padding:36px 0 28px;border-bottom:1px solid var(--line);background:radial-gradient(600px 260px at 90% 0,rgba(198,255,61,.14),transparent 70%)}
+.tag{display:inline-block;color:var(--lime);font-weight:700;font-size:14px;margin-bottom:10px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--lime)}
+h2{font-size:26px;line-height:1.2;margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{color:#d9dbd5}
+.lead{font-size:19px;color:var(--ink)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#1c1f22;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{position:relative;background:#111316;border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0;font-size:14px;color:#e8ffd0}
+button.copy{position:absolute;top:8px;right:8px;font:600 12px Poppins,sans-serif;background:#23272b;color:var(--ink);border:1px solid #33383d;border-radius:6px;padding:4px 10px;cursor:pointer}
+button.copy:hover{border-color:var(--lime)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--lime);font-weight:600}
+.scroll{overflow-x:auto}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.note.warn{border-color:#5a3a1c}
+.note strong{color:var(--ink)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:14px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.toc a:hover{border-color:var(--lime)}
+.signup{margin:56px 0 24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.signup h2{margin:0 0 6px;border:0;padding:0}
+.signup form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.signup input[type=email]{flex:1 1 240px;font:16px Poppins,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #33383d;background:#0f1113;color:var(--ink);min-height:48px}
+.signup button{font:700 16px Poppins,sans-serif;padding:12px 20px;border-radius:10px;border:0;background:var(--lime);color:#0c0d0f;cursor:pointer;min-height:48px}
+.signup .small{font-size:13px;color:var(--muted);margin-top:10px}
+.signup .msg{font-weight:600;margin-top:10px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card:hover{border-color:var(--lime)}
+.card h3{margin:6px 0}
+.card p{margin:0;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;padding:32px 0 48px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
