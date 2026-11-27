@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Stanford Jarvis: tested setup guide | Badger Decodes</title>
+<meta name="description" content="Set up OpenJarvis, Stanford's free AI assistant that runs on your own computer and reads you a morning briefing. Tested on Windows and Linux.">
+<meta property="og:title" content="Free Stanford Jarvis: the tested setup guide">
+<meta property="og:description" content="Runs on your own computer. Reads your Gmail and Calendar out loud every morning. Tested on Windows and Linux.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">🦡 Badger<span>Decodes</span></a></header>
+</div>
+<section class="hero"><div class="wrap">
+<span class="tag">Tested on Windows + Linux · 27 Nov 2026</span>
+<h1>Set up your <em>free</em> Stanford Jarvis</h1>
+<p class="lead">Ratel here. You commented JARVIS, so here's the full setup, no fluff.</p>
+<p><a href="https://github.com/open-jarvis/OpenJarvis">OpenJarvis</a> is a free, open-source assistant from Stanford's Hazy Research and Scaling Intelligence Lab. It runs an AI model on your own computer, so your emails and calendar stay on your machine. By the end of this guide you'll have:</p>
+<ul><li>An AI you can chat with that works offline</li><li>A spoken morning briefing of your Gmail inbox and today's calendar</li></ul>
+<p>Plan on 45 to 60 minutes. The install takes about 5 minutes on Mac and Linux, and longer on Windows because of the extra tools. Most of the time goes into the one-time Google setup in step 3.</p>
+<ul class="toc"><li><a href="#checklist">Checklist</a></li><li><a href="#step1">1 · Install</a></li><li><a href="#step2">2 · Model</a></li><li><a href="#step3">3 · Google</a></li><li><a href="#step4">4 · Voice</a></li><li><a href="#step5">5 · Briefing</a></li><li><a href="#fixes">Fixes</a></li></ul>
+</div></section>
+<main class="wrap">
+
+<h2 id="checklist">Before you start: the honest checklist</h2>
+<p>The software is free, but there are three catches. Check these before you install anything.</p>
+<div class="scroll"><table>
+<tr><th>You need</th><th>Details</th></tr>
+<tr><td>A computer with enough memory</td><td>16 GB of RAM is comfortable. 8 GB runs the small starter model, but slowly. Under 8 GB, don't bother.</td></tr>
+<tr><td>Mac, Windows or Linux</td><td>macOS, Linux, WSL2 and native Windows are all supported. Windows needs three free tools installed first (see step 1).</td></tr>
+<tr><td>About 10 GB of free disk space</td><td>The starter model is about 3 GB, and bigger models are 4 to 8 GB.</td></tr>
+<tr><td>A Google account</td><td>You'll create a free Google Cloud app (step 3) so Jarvis can read Gmail and Calendar.</td></tr>
+<tr><td>A voice for the briefing</td><td>Free: a local voice you install yourself (step 4). Paid: an OpenAI or Cartesia API key with credit.</td></tr>
+</table></div>
+<p>The three catches:</p>
+<ol>
+<li><strong>Slow on weak machines.</strong> Everything runs on your own hardware, so an old laptop will crawl.</li>
+<li><strong>Google takes some setup.</strong> There's no "sign in with Google" button. You make your own small Google Cloud app once, which takes about 20 minutes.</li>
+<li><strong>The voice isn't free by default.</strong> The ready-made briefing settings use paid voice services. Step 4 shows the free local voice instead.</li>
+</ol>
+<p>You'll also be typing a few commands into a terminal (Terminal on Mac, PowerShell on Windows). Every command is here with a Copy button, so just copy and paste.</p>
+
+<h2 id="step1">Step 1: Install OpenJarvis (about 5 minutes)</h2>
+<p>One command installs everything: OpenJarvis, Ollama (which runs the AI model) and a small starter model.</p>
+<p><strong>Mac, Linux or WSL2</strong>, in Terminal:</p>
+<pre><code>curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh | bash</code></pre>
+<p><strong>Windows: install three free tools first.</strong> On Windows, part of Jarvis gets built on your own PC, so the installer needs these already in place. It stops with an error if they're missing.</p>
+<ol>
+<li><strong>Python 3.13</strong> from <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a>. Pick a 3.13 release, not 3.14, which Jarvis doesn't support yet. In the installer, tick <strong>"Add python.exe to PATH"</strong>.</li>
+<li><strong>Git</strong> from <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a>. The default options are fine.</li>
+<li><strong>Build Tools for Visual Studio</strong> from <a href="https://visualstudio.microsoft.com/downloads/">visualstudio.microsoft.com/downloads</a>. Scroll to "Tools for Visual Studio". In the installer, tick <strong>"Desktop development with C++"</strong> and click Install. This is a multi-GB download and takes a while.</li>
+</ol>
+<p>Then close PowerShell and open a new one so it picks up the new tools.</p>
+<p><strong>Windows</strong>, in PowerShell:</p>
+<pre><code>irm https://open-jarvis.github.io/OpenJarvis/install.ps1 | iex</code></pre>
+<div class="note"><strong>Windows: three things you'll see during the install.</strong>
+<ul>
+<li>An <strong>Ollama setup window</strong> pops up. Click <strong>Install</strong>.</li>
+<li>After Ollama installs, the installer can <strong>sit on "Running OllamaSetup.exe…" forever</strong>. If nothing changes for 2 minutes, close PowerShell, open a new one and run the install command again. It skips what's done and carries on.</li>
+<li>At the end it asks <strong>"Register OpenJarvis as a Windows scheduled task?"</strong> Type <strong>N</strong> unless you want Jarvis to start every time you log in.</li>
+</ul></div>
+<p><strong>Linux only:</strong> if the install stops with <em>"This version requires zstd"</em>, run <code>sudo apt-get install zstd</code> (Ubuntu or Debian) and run the install command again. It picks up where it stopped.</p>
+<p>There's also a desktop app (.dmg, .exe, .deb, .rpm or .AppImage) on the <a href="https://github.com/open-jarvis/OpenJarvis/releases/latest">releases page</a>. It's only a window onto Jarvis, not a shortcut: you still need the install above.</p>
+<p>When it finishes, close the terminal, open a new one, and run:</p>
+<pre><code>jarvis doctor</code></pre>
+<p>This prints a checklist. You want to see <strong>Engine: ollama</strong> reachable and your model found. Plenty of rows marked "Optional ... Not installed" is normal and safe to ignore. Bigger models and a speed-up module keep downloading in the background for a while, and <code>jarvis doctor</code> shows how far along they are.</p>
+<p>Ratel's tip: piping a script straight into your terminal means trusting it. If you want to check it first, open the install link in your browser and read it.</p>
+
+<h2 id="step2">Step 2: Test the brain and pick your model size</h2>
+<p>Ask Jarvis something to check the AI model answers:</p>
+<pre><code>jarvis ask "Give me three fun facts about honey badgers"</code></pre>
+<p>An answer means the brain works, with no internet needed. On our weak test machine (2 processor cores, no graphics card) the small model took about 30 seconds. If you get <strong>"No inference engine available"</strong>, Ollama isn't running: open the Ollama app (Mac and Windows) or run <code>ollama serve</code> in a second terminal, then try again.</p>
+<p>The installer starts you on the small 2B model, which is quick but not very clever. If your machine has more memory, upgrade. These sizes are a rule of thumb, since the project doesn't publish official hardware requirements.</p>
+<div class="scroll"><table>
+<tr><th>Your RAM</th><th>Model</th><th>Download</th></tr>
+<tr><td>8 GB</td><td>qwen3.5:2b (installed for you)</td><td>about 3 GB</td></tr>
+<tr><td>16 GB</td><td>qwen3.5:4b</td><td>about 3.3 to 4 GB</td></tr>
+<tr><td>32 GB or more</td><td>qwen3.5:9b</td><td>about 6.6 to 7.6 GB</td></tr>
+</table></div>
+<p>To switch, for example to the 4B model:</p>
+<pre><code>ollama pull qwen3.5:4b
+jarvis config set intelligence.default_model qwen3.5:4b</code></pre>
+<p>Run the <code>jarvis ask</code> test again. If answers take forever, step back down a size. One warning: small models sound confident even when they're wrong. In our test, the 2B model claimed honey badgers live in the Arctic. Use the biggest model your machine handles comfortably, and double-check anything important.</p>
+
+<h2 id="step3">Step 3: Connect Gmail and Calendar (about 20 minutes, once)</h2>
+<p>Jarvis reads Google through a small app that you own. Making it is free and you only do it once. Google renames its console menus now and then, so if a label below doesn't match, look for the closest one.</p>
+<ol>
+<li>Go to <a href="https://console.cloud.google.com">console.cloud.google.com</a> and sign in. On your first visit, Google asks you to accept its <strong>Terms of Service</strong>: tick the box and click <strong>Agree and continue</strong>. Ignore the "$300 free trial" banner. You don't need a credit card or billing for any of this.</li>
+<li>Click <strong>Select a project → New project</strong>, name it "Jarvis" and click <strong>Create</strong>. When it's done, check that the top bar says <strong>Jarvis</strong>. If it still says "Select a project", pick Jarvis from that menu.</li>
+<li>Open <strong>APIs &amp; Services → Library</strong>. Search for and <strong>Enable</strong> both <strong>Gmail API</strong> and <strong>Google Calendar API</strong>.</li>
+<li>Open <strong>Google Auth Platform</strong> and click <strong>Get started</strong>. A 4-part form follows:
+<ul>
+<li><strong>App information:</strong> name it "Jarvis" and pick your own email as the support email.</li>
+<li><strong>Audience:</strong> choose <strong>External</strong>.</li>
+<li><strong>Contact information:</strong> your own email again.</li>
+<li><strong>Finish:</strong> tick the box to agree to Google's User Data Policy, then click <strong>Continue</strong> and <strong>Create</strong>.</li>
+</ul></li>
+<li>Go to <strong>Audience → Test users → Add users</strong>, type your Gmail address, press Enter, then <strong>Save</strong>. If you skip this, Google will block your sign-in.</li>
+<li>Go to <strong>Clients → Create client</strong>, choose <strong>Desktop app</strong> as the type, and click <strong>Create</strong>. A box shows your <strong>Client ID</strong> and <strong>Client secret</strong>. <strong>Save both right now</strong>: click <strong>Download JSON</strong> and keep the file private. Google only shows the full secret this once. Google also warns that new settings can take from 5 minutes to a few hours to work, so if the next step fails at first, wait a bit and try again.</li>
+<li>Back in your terminal, run:
+<pre><code>jarvis connect gdrive</code></pre>
+Paste the Client ID when it asks, press Enter, then paste the Client secret. On Windows, right-click pastes. The secret stays visible on screen, so type <code>cls</code> afterwards if you're sharing your screen or recording. Note: the official docs show both pasted together with a colon, but the current version asks for them one at a time.</li>
+<li>Your browser opens a Google sign-in. You'll see <strong>"Google hasn't verified this app"</strong>. That's expected, because it's your own app. Click <strong>Continue</strong> and allow access.</li>
+<li>Check that it worked:
+<pre><code>jarvis connect --list</code></pre>
+Gmail and Calendar (gcalendar) should now show as connected. One sign-in covers Gmail, Calendar, Tasks, Contacts and Drive.</li>
+</ol>
+<div class="note warn"><strong>Two things to know:</strong>
+<ul>
+<li><strong>The 7-day sign-out.</strong> While your app is in "Testing", Google <a href="https://support.google.com/cloud/answer/15549945">expires your sign-in after seven days</a>. When the briefing stops showing email, just run <code>jarvis connect gdrive</code> again. Google says pressing <strong>Publish app</strong> stops the weekly expiry, but we haven't tested that with Jarvis.</li>
+<li><strong>What you're allowing.</strong> Jarvis asks for permission to <em>modify</em> Gmail (so it can archive or trash mail) and full Calendar access. OpenJarvis says it only does those things after you approve them. If that makes you uneasy, stop here and use Jarvis without Google.</li>
+</ul></div>
+
+<h2 id="step4">Step 4: Set up the morning briefing and its voice</h2>
+<p>Start from the minimal briefing preset, which covers just Gmail and Calendar:</p>
+<pre><code>jarvis init --preset morning-digest-minimal --force</code></pre>
+<p>It first asks whether to share usage statistics. Type <strong>N</strong> to decline; Jarvis works the same either way. This replaces your settings file. Open it in any text editor. On Mac and Linux it's <code>~/.openjarvis/config.toml</code>, and on Windows it's in the <code>.openjarvis</code> folder inside your user folder. Replace everything in it with the settings below, then change the model line to the one you picked in step 2 and the timezone to yours. Save it as plain UTF-8, which is Notepad's normal setting. A file saved as "UTF-8 with BOM" fails with "Invalid statement (at line 1, column 1)".</p>
+<pre><code>[engine]
+default = "ollama"
+
+[intelligence]
+default_model = "qwen3.5:4b"
+
+[tools]
+enabled = ["digest_collect", "text_to_speech"]
+
+[digest]
+enabled = true
+timezone = "Africa/Johannesburg"
+persona = "jarvis"
+honorific = "boss"
+tts_backend = "kokoro"
+voice_id = "bm_george"
+sections = ["messages", "calendar"]
+
+[digest.messages]
+sources = ["gmail"]
+
+[digest.calendar]
+sources = ["gcalendar"]</code></pre>
+<p><code>honorific</code> is what Jarvis calls you, such as "sir", "ma'am" or "boss".</p>
+<h3>Option A: the free local voice (Mac, Linux and Windows)</h3>
+<p>The settings above already use Kokoro, a free voice that runs on your machine. It needs two installs.</p>
+<p>First, the pronunciation helper:</p>
+<ul><li>Mac: <code>brew install espeak-ng</code></li><li>Linux: <code>sudo apt install espeak-ng</code></li></ul>
+<p>Then the voice itself, into Jarvis's own Python:</p>
+<pre><code>uv pip install --python ~/.openjarvis/.venv/bin/python kokoro soundfile sounddevice "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"</code></pre>
+<p>Copy the whole command, including the long last part. It's a big download: up to about 5 GB on Linux, mostly the PyTorch library. The last item is an English language pack the voice needs. Without it, the voice fails with "No virtual environment found". The first briefing also downloads the small voice model once. Other English voices include <code>am_adam</code> (American male) and <code>af_heart</code> (American female).</p>
+<p><strong>On Windows</strong> you don't need the pronunciation helper. Run this one command in PowerShell instead:</p>
+<pre><code>uv pip install --python "$env:LOCALAPPDATA\OpenJarvis\src\.venv\Scripts\python.exe" kokoro soundfile sounddevice "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"</code></pre>
+<h3>Option B: a paid voice (any computer)</h3>
+<p>This sounds more polished but costs a little per briefing. Get an API key with credit from <a href="https://platform.openai.com/api-keys">OpenAI</a>, then change two lines in the settings:</p>
+<pre><code>tts_backend = "openai"
+voice_id = "onyx"</code></pre>
+<p>And set the key before running Jarvis (Mac and Linux):</p>
+<pre><code>export OPENAI_API_KEY="your-key-here"</code></pre>
+<p>On Windows PowerShell, use <code>$env:OPENAI_API_KEY="your-key-here"</code>. <a href="https://play.cartesia.ai">Cartesia</a> also works: use <code>tts_backend = "cartesia"</code> and a <code>CARTESIA_API_KEY</code>.</p>
+
+<h2 id="step5">Step 5: Hear your first briefing</h2>
+<p>Try it as text first, so a voice problem can't hide a data problem:</p>
+<pre><code>jarvis digest --fresh --text-only</code></pre>
+<p>You should see a short summary of your inbox and today's calendar. If that looks right, run it with sound:</p>
+<pre><code>jarvis digest --fresh</code></pre>
+<p>That's your Jarvis. From now on:</p>
+<div class="scroll"><table>
+<tr><th>To...</th><th>Run</th></tr>
+<tr><td>Make today's briefing</td><td><code>jarvis digest --fresh</code></td></tr>
+<tr><td>Replay today's briefing</td><td><code>jarvis digest</code></td></tr>
+<tr><td>See past briefings</td><td><code>jarvis digest --history</code></td></tr>
+<tr><td>Chat, and get the briefing by saying "Good morning"</td><td><code>jarvis chat</code></td></tr>
+</table></div>
+<p>Want it automatically every morning? <code>jarvis digest --schedule "0 7 * * *"</code> sets 7 AM daily. We haven't confirmed which part of Jarvis has to stay running for the schedule to fire, so get the manual version working first.</p>
+
+<h2 id="fixes">If something breaks</h2>
+<div class="scroll"><table>
+<tr><th>You see</th><th>Fix</th></tr>
+<tr><td><code>jarvis: command not found</code> (or "not recognized" on Windows)</td><td>Close the terminal and open a new one. If that doesn't help, rerun the install command.</td></tr>
+<tr><td>Windows: "Python 3.11 - 3.13 not found"</td><td>Install Python 3.13 and tick "Add python.exe to PATH" (step 1).</td></tr>
+<tr><td>Windows: "MSVC build tools not found"</td><td>Install Build Tools for Visual Studio with "Desktop development with C++" (step 1).</td></tr>
+<tr><td>Windows: stuck on "Running OllamaSetup.exe…"</td><td>Ollama is already installed. Close PowerShell, open a new one and run the install command again.</td></tr>
+<tr><td>"This version requires zstd" (Linux)</td><td>Run <code>sudo apt-get install zstd</code>, then rerun the install command.</td></tr>
+<tr><td><code>install.sh: don't run as root</code></td><td>Don't use <code>sudo</code> for the install command. Run it as your normal user.</td></tr>
+<tr><td>"No inference engine available. Make sure an engine is running"</td><td>Ollama isn't running. Open the Ollama app, or run <code>ollama serve</code> in another terminal.</td></tr>
+<tr><td><code>jarvis doctor</code> says the model failed to download</td><td>Run <code>ollama pull qwen3.5:2b</code> (or the model you picked).</td></tr>
+<tr><td>Answers are painfully slow</td><td>The model is too big for your machine. Drop a size (step 2).</td></tr>
+<tr><td>"Invalid statement (at line 1, column 1)"</td><td>Your settings file was saved as "UTF-8 with BOM". Re-save it as plain UTF-8 in Notepad.</td></tr>
+<tr><td>Google sign-in says "Access blocked"</td><td>Add your Gmail address under Audience → Test users (step 3, item 5).</td></tr>
+<tr><td>Email or calendar sections are empty</td><td>Run <code>jarvis connect --list</code>. If Gmail shows disconnected, run <code>jarvis connect gdrive</code> again.</td></tr>
+<tr><td>It worked last week, now there's no email</td><td>That's Google's 7-day sign-out. Run <code>jarvis connect gdrive</code> again.</td></tr>
+<tr><td>"No virtual environment found" when the voice starts</td><td>The English language pack is missing. Rerun the full install command in step 4, Option A.</td></tr>
+<tr><td>Text works but there's no sound</td><td>Check your voice setup in step 4. For the paid voice, check your key is set and has credit.</td></tr>
+<tr><td>Anything else</td><td>Run <code>jarvis doctor</code> and read the rows marked with a warning.</td></tr>
+</table></div>
+<p><strong>Stay safe:</strong> keep Jarvis on your own computer. Don't run <code>jarvis serve --host 0.0.0.0</code> on a shared or public Wi-Fi network, because that exposes your assistant, and your email, to everyone on it.</p>
+
+<h2>How this guide was checked</h2>
+<p>We ran this guide twice on fresh machines, as a normal user with the commands exactly as written, and fixed the guide wherever it broke. The first run was on a Linux test computer (Ubuntu, 2 cores, about 8 GB of RAM, no graphics card) on 26 November 2026. The second was on Windows 11 in Windows Sandbox (16 GB of RAM, processor only) on 27 November 2026, with a real Gmail account.</p>
+<div class="scroll"><table>
+<tr><th>Part</th><th>Linux</th><th>Windows 11</th></tr>
+<tr><td>Step 1: install and <code>jarvis doctor</code></td><td>Works (needs <code>zstd</code>)</td><td>Works after Python, Git and the C++ Build Tools. Needed one rerun because of the Ollama hang.</td></tr>
+<tr><td>Step 2: <code>jarvis ask</code> on the 2B model</td><td>Works, about 30 s</td><td>Works, about 2.5 min for the first answer</td></tr>
+<tr><td>Step 3: Google Cloud setup and <code>jarvis connect gdrive</code></td><td>Prompts checked</td><td>Works end to end with a real Gmail account</td></tr>
+<tr><td>Step 4: settings file and free Kokoro voice</td><td>Works</td><td>Works (no pronunciation helper needed)</td></tr>
+<tr><td>Step 5: written and spoken briefing</td><td>Works, about 2 min</td><td>Works with real Gmail and Calendar, under a minute</td></tr>
+<tr><td>Mac, paid voices, daily schedule</td><td>Not tested yet</td><td>Not tested yet</td></tr>
+</table></div>
+<p><strong>Sources:</strong> <a href="https://github.com/open-jarvis/OpenJarvis">OpenJarvis on GitHub</a> · <a href="https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/">morning digest guide</a> · <a href="https://openjarvis.stanford.edu/">OpenJarvis site</a> · <a href="https://ollama.com/library/qwen3.5">Ollama qwen3.5 sizes</a> · <a href="https://support.google.com/cloud/answer/15549945">Google: the 7-day test sign-out</a></p>
+
+<section class="signup" id="signup">
+<h2>Get the next tested guide in your inbox</h2>
+<p>Ratel tests every AI tool before sharing it. One email when a new guide drops. No spam.</p>
+<form action="https://app.kit.com/forms/10251228/subscriptions" method="post">
+<input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
+<button type="submit">Send me the next one</button>
+</form>
+<p class="msg" role="status" aria-live="polite"></p>
+<p class="small">You'll get a confirmation email first. Unsubscribe any time with one click. Your email is only used to send Badger Decodes guides.</p>
+</section>
+</main>
+<div class="wrap"><footer>Made by Ratel 🦡 · <a href="https://instagram.com/badgerdecodes">@badgerdecodes</a> on Instagram · <a href="/">More guides</a></footer></div>
+<script src="/site.js"></script>
+</body>
+</html>
